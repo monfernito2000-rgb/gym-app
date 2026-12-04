@@ -1,0 +1,1977 @@
+[
+ {
+  "id": "back_squat",
+  "name": "Barbell back squat",
+  "pattern": "squat",
+  "type": "compound",
+  "loadType": "barbell_lower",
+  "equipment": [
+   "barbell",
+   "squat_rack"
+  ],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "knee",
+   "lower_back"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "front_squat",
+  "name": "Barbell front squat",
+  "pattern": "squat",
+  "type": "compound",
+  "loadType": "barbell_lower",
+  "equipment": [
+   "barbell",
+   "squat_rack"
+  ],
+  "primaryMuscles": [
+   "quads"
+  ],
+  "secondaryMuscles": [
+   "glutes",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "knee",
+   "wrist"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "leg_press",
+  "name": "Leg press",
+  "pattern": "squat",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors"
+  ],
+  "unilateral": false,
+  "stress": [
+   "knee"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "hack_squat",
+  "name": "Hack squat (machine)",
+  "pattern": "squat",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "quads"
+  ],
+  "secondaryMuscles": [
+   "glutes"
+  ],
+  "unilateral": false,
+  "stress": [
+   "knee"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "smith_squat",
+  "name": "Smith machine squat",
+  "pattern": "squat",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors"
+  ],
+  "unilateral": false,
+  "stress": [
+   "knee"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "goblet_squat",
+  "name": "Goblet squat",
+  "pattern": "squat",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "abs"
+  ],
+  "unilateral": false,
+  "stress": [
+   "knee"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "box_pistol_squat",
+  "name": "Box pistol squat",
+  "pattern": "squat",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "abs"
+  ],
+  "unilateral": true,
+  "stress": [
+   "knee"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "bodyweight_squat",
+  "name": "Bodyweight squat",
+  "pattern": "squat",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "knee"
+  ],
+  "priority": 5
+ },
+ {
+  "id": "deadlift",
+  "name": "Conventional deadlift",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "barbell_lower",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   "hamstrings",
+   "glutes",
+   "lower_back"
+  ],
+  "secondaryMuscles": [
+   "quads",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "lower_back"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "rdl",
+  "name": "Romanian deadlift",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "barbell_lower",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "lower_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "lower_back"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "sumo_deadlift",
+  "name": "Sumo deadlift",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "barbell_lower",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "secondaryMuscles": [
+   "quads",
+   "adductors",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "lower_back"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "good_morning",
+  "name": "Good morning",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "barbell_lower",
+  "equipment": [
+   "barbell",
+   "squat_rack"
+  ],
+  "primaryMuscles": [
+   "hamstrings"
+  ],
+  "secondaryMuscles": [
+   "glutes",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "lower_back"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "hip_thrust",
+  "name": "Barbell hip thrust",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "barbell_lower",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "db_rdl",
+  "name": "Dumbbell Romanian deadlift",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "lower_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "lower_back"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "sl_db_rdl",
+  "name": "Single-leg dumbbell RDL",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "lower_back"
+  ],
+  "unilateral": true,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "db_hip_thrust",
+  "name": "Dumbbell hip thrust",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "cable_pull_through",
+  "name": "Cable pull-through",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "back_extension",
+  "name": "45\u00b0 back extension",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "secondaryMuscles": [
+   "lower_back"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "glute_bridge",
+  "name": "Glute bridge",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "sl_glute_bridge",
+  "name": "Single-leg glute bridge",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "sl_rdl_bw",
+  "name": "Single-leg RDL (bodyweight)",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "lower_back"
+  ],
+  "unilateral": true,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "bulgarian_split_squat",
+  "name": "Bulgarian split squat",
+  "pattern": "lunge",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors"
+  ],
+  "unilateral": true,
+  "stress": [
+   "knee"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "db_walking_lunge",
+  "name": "Dumbbell walking lunge",
+  "pattern": "lunge",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors"
+  ],
+  "unilateral": true,
+  "stress": [
+   "knee"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "db_reverse_lunge",
+  "name": "Dumbbell reverse lunge",
+  "pattern": "lunge",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors"
+  ],
+  "unilateral": true,
+  "stress": [
+   "knee"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "db_step_up",
+  "name": "Dumbbell step-up",
+  "pattern": "lunge",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": true,
+  "stress": [
+   "knee"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "bw_split_squat",
+  "name": "Split squat (bodyweight)",
+  "pattern": "lunge",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors"
+  ],
+  "unilateral": true,
+  "stress": [
+   "knee"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "bw_reverse_lunge",
+  "name": "Reverse lunge (bodyweight)",
+  "pattern": "lunge",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors"
+  ],
+  "unilateral": true,
+  "stress": [
+   "knee"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "bench_press",
+  "name": "Barbell bench press",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "barbell_upper",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "incline_bench",
+  "name": "Incline barbell bench press",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "barbell_upper",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "front_delts",
+   "triceps"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "close_grip_bench",
+  "name": "Close-grip bench press",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "barbell_upper",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "triceps",
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "elbow"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "db_bench",
+  "name": "Dumbbell bench press",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "db_incline_bench",
+  "name": "Incline dumbbell press",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "front_delts",
+   "triceps"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "machine_chest_press",
+  "name": "Machine chest press",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "dips",
+  "name": "Dips",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [
+   "dip_bars"
+  ],
+  "primaryMuscles": [
+   "chest",
+   "triceps"
+  ],
+  "secondaryMuscles": [
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "push_up",
+  "name": "Push-up",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "front_delts",
+   "abs"
+  ],
+  "unilateral": false,
+  "stress": [
+   "wrist"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "feet_up_push_up",
+  "name": "Feet-elevated push-up",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "wrist",
+   "shoulder"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "diamond_push_up",
+  "name": "Diamond push-up",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "triceps"
+  ],
+  "secondaryMuscles": [
+   "chest",
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "wrist",
+   "elbow"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "ohp",
+  "name": "Standing overhead press",
+  "pattern": "v_push",
+  "type": "compound",
+  "loadType": "barbell_upper",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   "front_delts"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "side_delts",
+   "abs"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder",
+   "lower_back"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "seated_db_press",
+  "name": "Seated dumbbell shoulder press",
+  "pattern": "v_push",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "front_delts"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "side_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "machine_shoulder_press",
+  "name": "Machine shoulder press",
+  "pattern": "v_push",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "front_delts"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "side_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "arnold_press",
+  "name": "Arnold press",
+  "pattern": "v_push",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "front_delts"
+  ],
+  "secondaryMuscles": [
+   "side_delts",
+   "triceps"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "landmine_press",
+  "name": "Half-kneeling landmine press",
+  "pattern": "v_push",
+  "type": "compound",
+  "loadType": "barbell_upper",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   "front_delts"
+  ],
+  "secondaryMuscles": [
+   "chest",
+   "triceps"
+  ],
+  "unilateral": true,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "pike_push_up",
+  "name": "Pike push-up",
+  "pattern": "v_push",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "front_delts"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "side_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder",
+   "wrist"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "barbell_row",
+  "name": "Barbell bent-over row",
+  "pattern": "h_pull",
+  "type": "compound",
+  "loadType": "barbell_upper",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "rear_delts",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "lower_back"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "db_row",
+  "name": "One-arm dumbbell row",
+  "pattern": "h_pull",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "lats",
+   "upper_back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "rear_delts"
+  ],
+  "unilateral": true,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "cable_row",
+  "name": "Seated cable row",
+  "pattern": "h_pull",
+  "type": "compound",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "rear_delts"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "chest_supported_row",
+  "name": "Chest-supported dumbbell row",
+  "pattern": "h_pull",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "upper_back"
+  ],
+  "secondaryMuscles": [
+   "lats",
+   "rear_delts",
+   "biceps"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "machine_row",
+  "name": "Machine row",
+  "pattern": "h_pull",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "rear_delts"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "inverted_row",
+  "name": "Inverted row (low bar or table)",
+  "pattern": "h_pull",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "rear_delts"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "pull_up",
+  "name": "Pull-up",
+  "pattern": "v_pull",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [
+   "pullup_bar"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "chin_up",
+  "name": "Chin-up",
+  "pattern": "v_pull",
+  "type": "compound",
+  "loadType": "bodyweight",
+  "equipment": [
+   "pullup_bar"
+  ],
+  "primaryMuscles": [
+   "lats",
+   "biceps"
+  ],
+  "secondaryMuscles": [
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [
+   "elbow"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "lat_pulldown",
+  "name": "Lat pulldown",
+  "pattern": "v_pull",
+  "type": "compound",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "close_grip_pulldown",
+  "name": "Close-grip lat pulldown",
+  "pattern": "v_pull",
+  "type": "compound",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "straight_arm_pulldown",
+  "name": "Straight-arm pulldown",
+  "pattern": "v_pull",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "db_pullover",
+  "name": "Dumbbell pullover",
+  "pattern": "v_pull",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "chest"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "db_curl",
+  "name": "Dumbbell curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "barbell_curl",
+  "name": "Barbell curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "barbell_upper",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "wrist",
+   "elbow"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "hammer_curl",
+  "name": "Hammer curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "cable_curl",
+  "name": "Cable curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "incline_db_curl",
+  "name": "Incline dumbbell curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "machine_preacher_curl",
+  "name": "Machine preacher curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "elbow"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "cable_pushdown",
+  "name": "Cable triceps pushdown",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "triceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "overhead_cable_ext",
+  "name": "Overhead cable triceps extension",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "triceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "elbow",
+   "shoulder"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "skull_crusher",
+  "name": "Skull crusher",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "barbell_upper",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "triceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "elbow"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "db_overhead_ext",
+  "name": "Dumbbell overhead triceps extension",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "triceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "elbow",
+   "shoulder"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "db_kickback",
+  "name": "Dumbbell triceps kickback",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "triceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": true,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "bench_dip",
+  "name": "Bench dip",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "triceps"
+  ],
+  "secondaryMuscles": [
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder",
+   "wrist"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "db_lateral_raise",
+  "name": "Dumbbell lateral raise",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "side_delts"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "cable_lateral_raise",
+  "name": "Cable lateral raise",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "side_delts"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": true,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "machine_lateral_raise",
+  "name": "Machine lateral raise",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "side_delts"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "face_pull",
+  "name": "Face pull",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "rear_delts"
+  ],
+  "secondaryMuscles": [
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "db_rear_delt_fly",
+  "name": "Dumbbell rear delt fly",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "rear_delts"
+  ],
+  "secondaryMuscles": [
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "reverse_pec_deck",
+  "name": "Reverse pec deck",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "rear_delts"
+  ],
+  "secondaryMuscles": [
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "prone_ytw",
+  "name": "Prone Y-T-W raise",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "rear_delts"
+  ],
+  "secondaryMuscles": [
+   "side_delts",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "cable_fly",
+  "name": "Cable fly",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "db_fly",
+  "name": "Dumbbell fly",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "pec_deck",
+  "name": "Pec deck",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "leg_extension",
+  "name": "Leg extension",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "quads"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "knee"
+  ],
+  "priority": 2
+ },
+ {
+  "id": "lying_leg_curl",
+  "name": "Lying leg curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "seated_leg_curl",
+  "name": "Seated leg curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "db_leg_curl",
+  "name": "Dumbbell leg curl (on bench)",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "slider_leg_curl",
+  "name": "Slider leg curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "hamstrings"
+  ],
+  "secondaryMuscles": [
+   "glutes"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "nordic_curl",
+  "name": "Nordic curl",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "knee"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "standing_calf_raise",
+  "name": "Standing calf raise (machine)",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "calves"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "seated_calf_raise",
+  "name": "Seated calf raise",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "calves"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "leg_press_calf_raise",
+  "name": "Calf raise on leg press",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "calves"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "db_calf_raise",
+  "name": "Single-leg dumbbell calf raise",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "calves"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": true,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "bw_calf_raise",
+  "name": "Single-leg calf raise (bodyweight)",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "calves"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": true,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "cable_kickback",
+  "name": "Cable glute kickback",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "glutes"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": true,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "hip_abduction",
+  "name": "Hip abduction machine",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "glutes"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "hip_adduction",
+  "name": "Hip adduction machine",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "machines"
+  ],
+  "primaryMuscles": [
+   "adductors"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "db_shrug",
+  "name": "Dumbbell shrug",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "upper_back"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "hanging_leg_raise",
+  "name": "Hanging leg raise",
+  "pattern": "core",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [
+   "pullup_bar"
+  ],
+  "primaryMuscles": [
+   "abs"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "cable_crunch",
+  "name": "Cable crunch",
+  "pattern": "core",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "abs"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 1
+ },
+ {
+  "id": "pallof_press",
+  "name": "Pallof press",
+  "pattern": "core",
+  "type": "isolation",
+  "loadType": "cable",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   "abs"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": true,
+  "stress": [],
+  "priority": 2
+ },
+ {
+  "id": "plank",
+  "name": "Plank (seconds)",
+  "pattern": "core",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "abs"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 2,
+  "repUnit": "sec"
+ },
+ {
+  "id": "dead_bug",
+  "name": "Dead bug",
+  "pattern": "core",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "abs"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3
+ },
+ {
+  "id": "side_plank",
+  "name": "Side plank (seconds)",
+  "pattern": "core",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "abs"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": true,
+  "stress": [],
+  "priority": 3,
+  "repUnit": "sec"
+ },
+ {
+  "id": "lying_leg_raise",
+  "name": "Lying leg raise",
+  "pattern": "core",
+  "type": "isolation",
+  "loadType": "bodyweight",
+  "equipment": [],
+  "primaryMuscles": [
+   "abs"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "lower_back"
+  ],
+  "priority": 3
+ },
+ {
+  "id": "farmers_carry",
+  "name": "Farmer's carry (metres)",
+  "pattern": "carry",
+  "type": "compound",
+  "loadType": "dumbbell",
+  "equipment": [
+   "dumbbells"
+  ],
+  "primaryMuscles": [
+   "upper_back",
+   "abs"
+  ],
+  "secondaryMuscles": [
+   "glutes"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 3,
+  "repUnit": "m"
+ }
+]

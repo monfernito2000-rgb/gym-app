@@ -1,4 +1,9 @@
-import type { Exercise, Prescription } from '../data/schema';
+import type { Exercise, Prescription, Program } from '../data/schema';
+import { SPLITS } from '../engine/rules';
+
+export function programTitle(p: Program): string {
+  return p.name || (Object.values(SPLITS).find((s) => s.id === p.split)?.label ?? 'Program');
+}
 
 export function fmtKg(kg: number | null | undefined): string {
   if (kg === null || kg === undefined) return '—';

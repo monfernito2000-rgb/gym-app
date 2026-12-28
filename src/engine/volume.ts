@@ -15,13 +15,17 @@ function credit(out: MuscleSets, ex: Exercise, sets: number) {
   for (const m of ex.secondaryMuscles) out[m] = (out[m] ?? 0) + sets * SECONDARY_SET_CREDIT;
 }
 
-/** Planned weekly hard sets per muscle. One pass through the rotation = one week (days = days per week). */
-export function plannedWeeklySets(days: ProgramDay[], lib: Map<string, Exercise>): MuscleSets {
+/**
+ * Planned weekly hard sets per muscle. By default one pass through the rotation is one week; pass
+ * `sessionsPerWeek` when the program has more or fewer days than you train.
+ */
+export function plannedWeeklySets(days: ProgramDay[], lib: Map<string, Exercise>, sessionsPerWeek = days.length): MuscleSets {
   const out: MuscleSets = {};
+  const passes = days.length ? sessionsPerWeek / days.length : 0;
   for (const d of days)
     for (const pe of d.exercises) {
       const ex = lib.get(pe.exerciseId);
-      if (ex) credit(out, ex, pe.sets);
+      if (ex) credit(out, ex, pe.sets * passes);
     }
   return out;
 }

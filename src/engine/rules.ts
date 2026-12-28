@@ -1,6 +1,7 @@
 // Every training constant lives here (brief §5). No magic numbers anywhere else in the engine.
 // These are evidence-informed defaults, not medical advice.
 
+import { BUILT_IN_EQUIPMENT } from '../data/schema';
 import type { Equipment, Experience, Goal, Limitation, Muscle, Pattern } from '../data/schema';
 
 // ---------- §5.1 split by days per week ----------
@@ -152,6 +153,77 @@ export function daySlots(kind: DayKind, variant: number): Slot[] {
   }
 }
 
+// ---------- day types for programs you make yourself ----------
+export interface DayTemplate {
+  /** Default name of the day. */
+  name: string;
+  /** Muscles whose exercises are offered first. Empty = everything. */
+  muscles: Muscle[];
+  /** What "Suggest exercises" fills the day with. */
+  slots: Slot[];
+}
+
+const LEGS: Muscle[] = ['quads', 'hamstrings', 'glutes', 'calves', 'adductors'];
+const DELTS: Muscle[] = ['front_delts', 'side_delts', 'rear_delts'];
+
+export const DAY_TEMPLATES: Record<string, DayTemplate> = {
+  legs: { name: 'Leg day', muscles: LEGS, slots: daySlots('legs', 0) },
+  arms: {
+    name: 'Arm day',
+    muscles: ['biceps', 'triceps'],
+    slots: [ISO('biceps'), ISO('triceps'), ISO('biceps'), ISO('triceps'), ISO('biceps'), ISO('triceps')],
+  },
+  body: {
+    name: 'Body day',
+    muscles: ['chest', 'lats', 'upper_back', ...DELTS, 'abs', 'lower_back'],
+    slots: [
+      S('h_push', 'main'),
+      S('h_pull', 'main', ['v_pull']),
+      S('v_push', 'secondary', ['h_push']),
+      S('v_pull', 'secondary', ['h_pull']),
+      ISO('side_delts'),
+      ISO('abs'),
+    ],
+  },
+  chest: { name: 'Chest day', muscles: ['chest'], slots: [S('h_push', 'main'), S('h_push', 'secondary'), ISO('chest'), ISO('chest')] },
+  back: {
+    name: 'Back day',
+    muscles: ['lats', 'upper_back', 'lower_back', 'rear_delts'],
+    slots: [S('v_pull', 'main', ['h_pull']), S('h_pull', 'main'), S('h_pull', 'secondary', ['v_pull']), ISO('rear_delts')],
+  },
+  shoulders: {
+    name: 'Shoulder day',
+    muscles: DELTS,
+    slots: [S('v_push', 'main'), S('v_push', 'secondary'), ISO('side_delts'), ISO('rear_delts')],
+  },
+  push: { name: 'Push day', muscles: ['chest', 'front_delts', 'side_delts', 'triceps'], slots: daySlots('push', 0) },
+  pull: { name: 'Pull day', muscles: ['lats', 'upper_back', 'rear_delts', 'biceps'], slots: daySlots('pull', 0) },
+  core: { name: 'Core day', muscles: ['abs', 'lower_back'], slots: [ISO('abs'), ISO('abs'), ISO('abs')] },
+  blank: { name: 'My day', muscles: [], slots: [] },
+};
+
+/** Days a new program of your own starts with. */
+export const DEFAULT_CUSTOM_DAYS = ['legs', 'arms', 'body'];
+
+/** Muscle filters in the exercise picker. */
+export const MUSCLE_GROUPS: Record<string, Muscle[]> = {
+  Legs: LEGS,
+  Chest: ['chest'],
+  Back: ['lats', 'upper_back', 'lower_back'],
+  Shoulders: DELTS,
+  Biceps: ['biceps'],
+  Triceps: ['triceps'],
+  Core: ['abs'],
+};
+
+/** Movement a multi-joint machine you add yourself counts as, by its main muscle. Others count as isolation. */
+export const COMPOUND_PATTERN: Partial<Record<Muscle, Pattern>> = {
+  quads: 'squat', hamstrings: 'hinge', glutes: 'hinge', chest: 'h_push',
+  front_delts: 'v_push', side_delts: 'v_push', upper_back: 'h_pull', lats: 'v_pull',
+};
+/** Ranks machines you added after the built-in first choices. */
+export const CUSTOM_EXERCISE_PRIORITY = 5;
+
 /** Never trim a day below this many exercises when fitting the session length. */
 export const MIN_EXERCISES_PER_DAY = 3;
 
@@ -279,7 +351,7 @@ export const WARMUP_MIN_WORKING_KG = 30;
 export const EQUIPMENT_PRESETS: Record<string, { label: string; equipment: Equipment[] }> = {
   full_gym: {
     label: 'Full gym',
-    equipment: ['barbell', 'squat_rack', 'bench', 'dumbbells', 'cable', 'pullup_bar', 'dip_bars', 'machines'],
+    equipment: [...BUILT_IN_EQUIPMENT],
   },
   home_barbell: {
     label: 'Home gym (barbell, rack, bench, dumbbells, pull-up bar)',

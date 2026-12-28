@@ -1,7 +1,7 @@
 // Types and validation for gym-data.json (the single source of truth).
 // Any change to this shape: bump CURRENT_SCHEMA_VERSION, add a migration in migrations.ts, add a test.
 
-export const CURRENT_SCHEMA_VERSION = 1;
+export const CURRENT_SCHEMA_VERSION = 2;
 
 export type Goal = 'strength' | 'hypertrophy' | 'general';
 export type Experience = 'beginner' | 'intermediate' | 'advanced';
@@ -11,8 +11,18 @@ export type Muscle =
   | 'chest' | 'lats' | 'upper_back' | 'front_delts' | 'side_delts' | 'rear_delts' | 'biceps' | 'triceps'
   | 'quads' | 'hamstrings' | 'glutes' | 'calves' | 'abs' | 'lower_back' | 'adductors';
 export type LoadType = 'barbell_lower' | 'barbell_upper' | 'dumbbell' | 'machine' | 'cable' | 'bodyweight';
-export type Equipment =
-  | 'barbell' | 'squat_rack' | 'bench' | 'dumbbells' | 'cable' | 'pullup_bar' | 'dip_bars' | 'machines';
+export const BUILT_IN_EQUIPMENT = [
+  'barbell', 'squat_rack', 'bench', 'dumbbells', 'pullup_bar', 'dip_bars', 'smith_machine',
+  'cable', 'lat_pulldown', 'cable_row',
+  'leg_press', 'hack_squat', 'leg_extension', 'lying_leg_curl', 'seated_leg_curl', 'standing_calf', 'seated_calf',
+  'hip_thrust', 'glute_kickback', 'hip_abduction', 'hip_adduction', 'back_extension',
+  'chest_press', 'incline_press', 'pec_deck', 'shoulder_press', 'lateral_raise', 'row_machine', 't_bar_row',
+  'preacher_curl', 'triceps_press', 'triceps_extension', 'ab_crunch',
+] as const;
+export type BuiltInEquipment = (typeof BUILT_IN_EQUIPMENT)[number];
+/** A machine you added yourself: the id of its entry in customExercises, which requires itself. */
+export type CustomEquipment = `custom_${string}`;
+export type Equipment = BuiltInEquipment | CustomEquipment;
 export type Limitation = 'knee' | 'lower_back' | 'shoulder' | 'wrist' | 'elbow';
 
 export interface Exercise {
@@ -80,11 +90,16 @@ export interface ProgramExercise {
 export interface ProgramDay {
   id: string;
   name: string;
+  /** Day type (a key of DAY_TEMPLATES) it was made from: decides which exercises are offered first. */
+  template?: string;
   exercises: ProgramExercise[];
 }
 
 export interface Program {
   generatedAt: string;
+  /** Your own name for it. Empty = show the split's name. */
+  name: string;
+  /** A split id from SPLITS, or 'custom' for a program you made yourself. */
   split: string;
   nextDayIndex: number;
   /** ISO time the last deload started (or the program start). Weeks since deload are computed from it. */
@@ -114,6 +129,8 @@ export interface SessionEntry {
 export interface Session {
   id: string;
   dayId: string;
+  /** Name of the day when it was trained, so history survives program changes. */
+  dayName?: string;
   startedAt: string;
   endedAt: string | null;
   bodyweightKg: number | null;
@@ -157,6 +174,7 @@ export interface RestTimer {
 export interface ActiveSession {
   id: string;
   dayId: string;
+  dayName?: string;
   dayIndex: number;
   startedAt: string;
   pausedAt: string | null;
@@ -185,7 +203,10 @@ export interface GymData {
   equipment: Equipment[];
   knownLifts: KnownLift[];
   settings: Settings;
+  /** The program in use. */
   program: Program | null;
+  /** Programs kept for later. */
+  savedPrograms: Program[];
   customExercises: Exercise[];
   sessions: Session[];
   activeSession: ActiveSession | null;
@@ -228,6 +249,7 @@ export function emptyData(): GymData {
     knownLifts: [],
     settings: structuredClone(DEFAULT_SETTINGS),
     program: null,
+    savedPrograms: [],
     customExercises: [],
     sessions: [],
     activeSession: null,
@@ -280,21 +302,23 @@ export function validate(d: unknown): string[] {
         });
       });
     });
-  if (d.program !== null && d.program !== undefined) {
-    const pr = d.program;
-    if (!isObj(pr) || !Array.isArray(pr.days)) e.push('program is malformed.');
+  const checkProgram = (pr: unknown, at: string) => {
+    if (!isObj(pr) || !Array.isArray(pr.days)) e.push(`${at} is malformed.`);
     else
       pr.days.forEach((day: unknown, i: number) => {
-        if (!isObj(day) || !Array.isArray(day.exercises)) e.push(`program.days[${i}] is malformed.`);
+        if (!isObj(day) || !Array.isArray(day.exercises)) e.push(`${at}.days[${i}] is malformed.`);
         else
           day.exercises.forEach((x: unknown, j: number) => {
             if (
               !isObj(x) || typeof x.exerciseId !== 'string' || !isNum(x.sets) ||
               !Array.isArray(x.repRange) || x.repRange.length !== 2
             )
-              e.push(`program.days[${i}].exercises[${j}] is malformed.`);
+              e.push(`${at}.days[${i}].exercises[${j}] is malformed.`);
           });
       });
-  }
+  };
+  if (d.program !== null && d.program !== undefined) checkProgram(d.program, 'program');
+  if (Array.isArray(d.savedPrograms)) d.savedPrograms.forEach((p, i) => checkProgram(p, `savedPrograms[${i}]`));
+  else if (d.savedPrograms !== undefined) e.push('savedPrograms must be a list.');
   return e;
 }

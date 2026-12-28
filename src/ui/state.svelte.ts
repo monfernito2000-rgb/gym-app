@@ -4,19 +4,27 @@ import { emptyData, type GymData, type Session } from '../data/schema';
 import type { SessionSummary } from '../engine/session';
 import { isMemoryOnly, loadData, saveData } from '../data/store';
 
-export type Screen = 'today' | 'program' | 'history' | 'settings' | 'session';
+export type Screen = 'today' | 'program' | 'history' | 'settings' | 'session' | 'gym';
 
 export const app = $state({
   data: emptyData() as GymData,
   ready: false,
   loadError: '' as string,
   screen: 'today' as Screen,
+  /** Screen the My gym page returns to. */
+  gymBack: 'settings' as Screen,
   memoryOnly: false,
   toast: null as null | { text: string; undo?: () => void; id: number },
   summary: null as null | (SessionSummary & { session: Session }),
 });
 
 export const lib = () => exerciseMap(app.data);
+/** Open My gym and come back here afterwards. */
+export function openGym() {
+  app.gymBack = app.screen;
+  app.screen = 'gym';
+  window.scrollTo({ top: 0 });
+}
 export const nowIso = () => new Date().toISOString();
 
 let saving: Promise<void> = Promise.resolve();

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import { LIBRARY } from '../data/library';
+  import { allExercises, equipmentText } from '../data/library';
   import type { LoggedSet } from '../data/schema';
   import { alternatives } from '../engine/generator';
-  import { finishSession, restForSet, restTakenSec, swapInSession } from '../engine/session';
+  import { finishSession, restForSet, restTakenSec, sessionDayIndex, sessionDayName, swapInSession } from '../engine/session';
   import { REST } from '../engine/rules';
   import { incrementFor } from '../engine/util';
   import { app, commit, commitUndoable, lib, nowIso, persist } from './state.svelte';
@@ -22,7 +22,7 @@
   const cur = $derived(entry.planned[nextIdx]);
   const allDone = $derived(nextIdx >= entry.planned.length);
   const step = $derived(incrementFor(ex, app.data.settings));
-  const dayName = $derived(app.data.program?.days[s.dayIndex]?.name ?? 'Workout');
+  const dayName = $derived(sessionDayName(app.data, s) ?? 'Workout');
 
   // ---- clock (timestamp based: always correct after the screen locks) ----
   let now = $state(Date.now());
@@ -188,7 +188,7 @@
   // ---- swap / it hurts / note ----
   let sheet = $state<null | 'swap' | 'hurt' | 'note' | 'finish' | 'discard'>(null);
   let alsoInProgram = $state(true);
-  const alts = $derived(alternatives(ex.id, [...LIBRARY, ...app.data.customExercises], app.data.equipment, app.data.profile));
+  const alts = $derived(alternatives(ex.id, allExercises(app.data), app.data.equipment, app.data.profile));
 
   function doSwap(newId: string, pain: boolean) {
     const at = nowIso();
@@ -201,7 +201,7 @@
       }
       d.activeSession = swapInSession(d, L, d.activeSession!.currentEntry, newId, at);
       if (replaceProgram && d.program) {
-        const day = d.program.days[d.activeSession.dayIndex];
+        const day = d.program.days[sessionDayIndex(d.program, d.activeSession)];
         const pe = day?.exercises.find((x) => x.exerciseId === oldId);
         if (pe) { pe.exerciseId = newId; pe.nextWeightKg = null; }
       }
@@ -377,7 +377,7 @@
     <div class="stack">
       {#each alts as a}
         <button class="btn block alt" onclick={() => doSwap(a.id, sheet === 'hurt')}>
-          <span>{a.name}</span><span class="small muted">{a.equipment.join(', ') || 'bodyweight'}</span>
+          <span>{a.name}</span><span class="small muted">{equipmentText(a)}</span>
         </button>
       {:else}
         <p class="muted">No alternatives with your equipment.</p>

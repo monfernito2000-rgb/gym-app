@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { emptyData, type GymData } from '../data/schema';
   import { canLinkFile, downloadJson, ImportError, linkedFileName, linkFile, parseImport, regrantLinkedFile, unlinkFile } from '../data/store';
-  import { app, commit, persist, toast } from './state.svelte';
+  import { app, commit, openGym, persist, toast } from './state.svelte';
   import { EXP_LABELS, GOAL_LABELS } from './format';
   import { markExported } from './backup';
   import Setup from './Setup.svelte';
@@ -70,8 +70,15 @@
   <h2>Profile</h2>
   <div class="card">
     <p>{GOAL_LABELS[pr.goal]} · {EXP_LABELS[pr.experience].split(' (')[0]} · {pr.daysPerWeek} days/week · {pr.sessionMinutes} min</p>
-    <p class="small muted">{app.data.equipment.length} equipment items{pr.limitations.length ? ` · go easy on: ${pr.limitations.join(', ')}` : ''}</p>
+    <p class="small muted">{pr.limitations.length ? `Go easy on: ${pr.limitations.join(', ')}` : 'No limitations set'}</p>
     <button class="btn sm" style="margin-top:8px" onclick={() => (editProfile = true)}>Edit profile</button>
+  </div>
+
+  <h2>My gym</h2>
+  <div class="card">
+    <p>{app.data.equipment.length} machines and other equipment</p>
+    <p class="small muted">Decides which exercises you’re offered.</p>
+    <button class="btn sm" style="margin-top:8px" onclick={openGym}>Edit my gym</button>
   </div>
 
   <h2>Workout</h2>

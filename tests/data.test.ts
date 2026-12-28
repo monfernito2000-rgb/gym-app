@@ -4,7 +4,8 @@ import { LIBRARY } from '../src/data/library';
 import { MigrationError, migrate, migrations } from '../src/data/migrations';
 import { CURRENT_SCHEMA_VERSION, emptyData, validate, type GymData } from '../src/data/schema';
 import { ImportError, loadData, parseImport, saveData, toJson, wipe } from '../src/data/store';
-import { generateProgram } from '../src/engine/generator';
+import { availableExercises, generateProgram } from '../src/engine/generator';
+import { createProgram } from '../src/engine/programs';
 import { EQUIPMENT_PRESETS } from '../src/engine/rules';
 import { profile, session } from './helpers';
 
@@ -20,6 +21,7 @@ function richData(): GymData {
     session('2026-12-03T18:04:00Z', 'bench_press', [[60, 5, null as unknown as number]], { bodyweightKg: 81.2 }),
   ];
   d.sessions[0].entries[0].sets.unshift({ weightKg: 20, reps: 10, rir: null, warmup: true, restTakenSec: 60, completedAt: '2026-12-01T18:05:00Z' });
+  d.savedPrograms = [createProgram({ name: 'Mine', days: [{ template: 'legs', name: 'Leg day' }], now: '2026-12-02T10:00:00Z' })];
   d.painFlags = [{ exerciseId: 'ohp', at: '2026-12-03T18:30:00Z', resolved: false }];
   d.bodyweightLog = [{ date: '2026-12-03', kg: 81.2 }];
   d.activeSession = null;
@@ -74,6 +76,32 @@ describe('import validation', () => {
 describe('migrations', () => {
   it('has a step for every version up to the current one', () => {
     for (let v = 1; v <= CURRENT_SCHEMA_VERSION; v++) expect(typeof migrations[v]).toBe('function');
+  });
+  it('v1 → v2: keeps every exercise, the program and history, and names past sessions', () => {
+    const program = {
+      generatedAt: '2026-12-01T10:00:00Z', split: 'full_body_abc', nextDayIndex: 1, lastDeloadAt: '2026-12-01T10:00:00Z', deloadUntil: null,
+      days: [{ id: 'A', name: 'Full body A', exercises: [{ exerciseId: 'leg_press', sets: 3, repRange: [6, 10], targetRir: 2, restSec: 150, nextWeightKg: 120 }] }],
+    };
+    const logged = session('2026-12-01T18:04:00Z', 'leg_press', [[110, 8, 2]]);
+    const m = parseImport(JSON.stringify({
+      schemaVersion: 1, profile: profile(), settings: {}, knownLifts: [], customExercises: [],
+      equipment: ['barbell', 'squat_rack', 'bench', 'dumbbells', 'cable', 'pullup_bar', 'dip_bars', 'machines'],
+      program, sessions: [logged],
+    }));
+    expect(m.schemaVersion).toBe(2);
+    expect(m.program).toEqual({ ...program, name: '' });
+    expect(m.savedPrograms).toEqual([]);
+    expect(m.sessions).toEqual([{ ...logged, dayName: 'Full body A' }]);
+    // All 100 exercises of the v1 library are still available to someone who had everything.
+    const added = [
+      'machine_incline_press', 't_bar_row', 'machine_hip_thrust', 'machine_glute_kickback', 'machine_triceps_press',
+      'machine_triceps_ext', 'machine_crunch',
+    ];
+    const ids = new Set(availableExercises(LIBRARY, m.equipment, m.profile).map((e) => e.id));
+    expect(LIBRARY.filter((e) => !ids.has(e.id)).map((e) => e.id).sort()).toEqual([...added].sort());
+  });
+  it('v1 → v2: a gym without machines or cables gains none', () => {
+    expect(migrate({ schemaVersion: 1, equipment: ['dumbbells', 'bench'] }).equipment).toEqual(['dumbbells', 'bench']);
   });
   it('loads a v0 file (no schemaVersion) and the brief example file', () => {
     const v0 = { profile: { goal: 'strength', experience: 'beginner', daysPerWeek: 3, sessionMinutes: 60, limitations: [] }, sessions: [] };

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { downloadJson } from '../data/store';
   import { startDeload, skipDeload } from '../engine/progression';
-  import { buildActiveSession, previewDay } from '../engine/session';
+  import { buildActiveSession, previewDay, sessionDayName } from '../engine/session';
   import { WEEKLY_SET_BANDS, BALANCED_MUSCLES } from '../engine/rules';
   import { actualWeeklySets } from '../engine/volume';
   import { app, commit, lib, nowIso } from './state.svelte';
@@ -46,7 +46,7 @@
   {#if active}
     <div class="card notice accent">
       <h3>Workout in progress</h3>
-      <p class="muted">{app.data.program?.days[active.dayIndex]?.name} · started {new Date(active.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+      <p class="muted">{sessionDayName(app.data, active) ?? 'Workout'} · started {new Date(active.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
       <button class="btn primary big block" style="margin-top:10px" onclick={() => (app.screen = 'session')}>Resume</button>
     </div>
   {/if}
@@ -88,7 +88,14 @@
       </div>
     {/if}
 
-    {#if !active}
+    {#if !pv.items.length}
+      <div class="card notice accent">
+        <h3>No exercises yet</h3>
+        <p class="muted">Pick the exercises for {pv.name} before you start.</p>
+        <button class="btn primary" style="margin-top:8px" onclick={() => (app.screen = 'program')}>Pick exercises</button>
+      </div>
+      {#if !active}<button class="btn ghost sm block" onclick={() => (pickDay = true)}>Do a different day</button>{/if}
+    {:else if !active}
       <button class="btn primary big block" style="margin:16px 0 4px" onclick={start}>Start workout</button>
       <button class="btn ghost sm block" onclick={() => (pickDay = true)}>Do a different day</button>
     {/if}

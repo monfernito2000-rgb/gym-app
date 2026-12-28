@@ -55,7 +55,7 @@
   "type": "compound",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "leg_press"
   ],
   "primaryMuscles": [
    "quads",
@@ -77,7 +77,7 @@
   "type": "compound",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "hack_squat"
   ],
   "primaryMuscles": [
    "quads"
@@ -98,7 +98,7 @@
   "type": "compound",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "smith_machine"
   ],
   "primaryMuscles": [
    "quads",
@@ -373,7 +373,7 @@
   "type": "compound",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "back_extension"
   ],
   "primaryMuscles": [
    "glutes",
@@ -688,7 +688,7 @@
   "type": "compound",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "chest_press"
   ],
   "primaryMuscles": [
    "chest"
@@ -840,7 +840,7 @@
   "type": "compound",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "shoulder_press"
   ],
   "primaryMuscles": [
    "front_delts"
@@ -971,7 +971,7 @@
   "type": "compound",
   "loadType": "cable",
   "equipment": [
-   "cable"
+   "cable_row"
   ],
   "primaryMuscles": [
    "upper_back",
@@ -1014,7 +1014,7 @@
   "type": "compound",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "row_machine"
   ],
   "primaryMuscles": [
    "upper_back",
@@ -1098,7 +1098,7 @@
   "type": "compound",
   "loadType": "cable",
   "equipment": [
-   "cable"
+   "lat_pulldown"
   ],
   "primaryMuscles": [
    "lats"
@@ -1118,7 +1118,7 @@
   "type": "compound",
   "loadType": "cable",
   "equipment": [
-   "cable"
+   "lat_pulldown"
   ],
   "primaryMuscles": [
    "lats"
@@ -1266,7 +1266,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "preacher_curl"
   ],
   "primaryMuscles": [
    "biceps"
@@ -1433,7 +1433,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "lateral_raise"
   ],
   "primaryMuscles": [
    "side_delts"
@@ -1488,7 +1488,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "pec_deck"
   ],
   "primaryMuscles": [
    "rear_delts"
@@ -1568,7 +1568,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "pec_deck"
   ],
   "primaryMuscles": [
    "chest"
@@ -1587,7 +1587,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "leg_extension"
   ],
   "primaryMuscles": [
    "quads"
@@ -1606,7 +1606,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "lying_leg_curl"
   ],
   "primaryMuscles": [
    "hamstrings"
@@ -1623,7 +1623,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "seated_leg_curl"
   ],
   "primaryMuscles": [
    "hamstrings"
@@ -1692,7 +1692,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "standing_calf"
   ],
   "primaryMuscles": [
    "calves"
@@ -1709,7 +1709,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "seated_calf"
   ],
   "primaryMuscles": [
    "calves"
@@ -1726,7 +1726,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "leg_press"
   ],
   "primaryMuscles": [
    "calves"
@@ -1792,7 +1792,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "hip_abduction"
   ],
   "primaryMuscles": [
    "glutes"
@@ -1809,7 +1809,7 @@
   "type": "isolation",
   "loadType": "machine",
   "equipment": [
-   "machines"
+   "hip_adduction"
   ],
   "primaryMuscles": [
    "adductors"
@@ -1973,5 +1973,189 @@
   "stress": [],
   "priority": 3,
   "repUnit": "m"
+ },
+ {
+  "id": "smith_bench",
+  "name": "Smith machine bench press",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "smith_machine",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "front_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "smith_shoulder_press",
+  "name": "Smith machine shoulder press",
+  "pattern": "v_push",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "smith_machine",
+   "bench"
+  ],
+  "primaryMuscles": [
+   "front_delts"
+  ],
+  "secondaryMuscles": [
+   "triceps",
+   "side_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "shoulder"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "machine_incline_press",
+  "name": "Machine incline press",
+  "pattern": "h_push",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "incline_press"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "front_delts",
+   "triceps"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "t_bar_row",
+  "name": "T-bar row",
+  "pattern": "h_pull",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "t_bar_row"
+  ],
+  "primaryMuscles": [
+   "upper_back",
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "rear_delts"
+  ],
+  "unilateral": false,
+  "stress": [
+   "lower_back"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "machine_hip_thrust",
+  "name": "Hip thrust machine",
+  "pattern": "hinge",
+  "type": "compound",
+  "loadType": "machine",
+  "equipment": [
+   "hip_thrust"
+  ],
+  "primaryMuscles": [
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "machine_glute_kickback",
+  "name": "Glute kickback machine",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "glute_kickback"
+  ],
+  "primaryMuscles": [
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "stress": [],
+  "priority": 4
+ },
+ {
+  "id": "machine_triceps_press",
+  "name": "Seated dip machine",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "triceps_press"
+  ],
+  "primaryMuscles": [
+   "triceps"
+  ],
+  "secondaryMuscles": [
+   "chest"
+  ],
+  "unilateral": false,
+  "stress": [
+   "elbow"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "machine_triceps_ext",
+  "name": "Machine triceps extension",
+  "pattern": "isolation",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "triceps_extension"
+  ],
+  "primaryMuscles": [
+   "triceps"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [
+   "elbow"
+  ],
+  "priority": 4
+ },
+ {
+  "id": "machine_crunch",
+  "name": "Ab crunch machine",
+  "pattern": "core",
+  "type": "isolation",
+  "loadType": "machine",
+  "equipment": [
+   "ab_crunch"
+  ],
+  "primaryMuscles": [
+   "abs"
+  ],
+  "secondaryMuscles": [],
+  "unilateral": false,
+  "stress": [],
+  "priority": 4
  }
 ]

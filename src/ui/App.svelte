@@ -7,6 +7,7 @@
   import ProgramView from './Program.svelte';
   import History from './History.svelte';
   import SettingsView from './Settings.svelte';
+  import Gym from './Gym.svelte';
   import Summary from './Summary.svelte';
 
   onMount(init);
@@ -38,10 +39,11 @@
   {#if app.screen === 'program'}<ProgramView />
   {:else if app.screen === 'history'}<History />
   {:else if app.screen === 'settings'}<SettingsView />
+  {:else if app.screen === 'gym'}<Gym />
   {:else}<Today />{/if}
   <nav class="tabs">
     {#each tabs as t}
-      <button class:on={app.screen === t.id || (t.id === 'today' && app.screen === 'session')} onclick={() => (app.screen = t.id)}>
+      <button class:on={app.screen === t.id || (t.id === 'today' && app.screen === 'session') || (app.screen === 'gym' && t.id === app.gymBack)} onclick={() => (app.screen = t.id)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={t.d} /></svg>
         {t.label}
       </button>

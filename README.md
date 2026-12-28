@@ -36,10 +36,10 @@ no backend and your data never leaves the device. For example, GitHub Pages:
 
 ```
 src/engine/     pure training logic, every constant in rules.ts (fully unit-tested)
-  rules.ts generator.ts progression.ts volume.ts warmup.ts e1rm.ts session.ts util.ts
-src/data/       exercises.json (100 exercises), schema.ts, migrations.ts, store.ts, library.ts
-src/ui/         Svelte screens: Setup, Today, Session (+ rest timer), Summary, Program, History, Settings
-tests/          Vitest: generator matrix (540 combinations), progression cases, warm-up, e1RM, data round-trip, migrations
+  rules.ts generator.ts programs.ts progression.ts volume.ts warmup.ts e1rm.ts session.ts util.ts
+src/data/       exercises.json (109 exercises), schema.ts, migrations.ts, store.ts, library.ts
+src/ui/         Svelte screens: Setup, Today, Session (+ rest timer), Summary, Program, NewProgram, Gym, History, Settings
+tests/          Vitest: generator matrix (540 combinations), own programs, progression cases, warm-up, e1RM, data round-trip, migrations
 scripts/        build-library.py (regenerates exercises.json), make-icons.cjs
 ```
 
@@ -47,6 +47,6 @@ UI code never computes weights, reps or rest; it calls `src/engine/`.
 
 ## Data file
 
-`schemaVersion` is 1. Any shape change = bump the version, add a step in `src/data/migrations.ts`,
+`schemaVersion` is 2 (v1 files are upgraded on load). Any shape change = bump the version, add a step in `src/data/migrations.ts`,
 add a test in `tests/data.test.ts`. Files without a `schemaVersion` load as version 0 and are migrated.
-See `BRIEF-CHANGES.md` for where the v1 file differs from the example in the brief.
+See `BRIEF-CHANGES.md` for where the file differs from the example in the brief.

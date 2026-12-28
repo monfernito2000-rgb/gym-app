@@ -21,6 +21,26 @@ the brief; if not, say which to undo.
   any other text is kept as a note.
 - Equipment adds `dip_bars`.
 
+## Your own programs and your gym's machines (schemaVersion 2)
+
+Asked for by Adrian on 2026-12-28: make programs by hand, split by body part, and list the gym's machines.
+
+- §4.2: you can make a program yourself. Name it, choose its days (leg, arm, body, chest, back, shoulder, push,
+  pull, core or blank), rename and reorder them, then pick exercises or let the app suggest some per day.
+  "Body day" is read as chest, back, shoulders and core.
+- `savedPrograms`: programs not in use. Making, switching or building a program never throws away one you made.
+- `program.name`, and `program.split` is `custom` for your own programs. `program.days[].template` is the day type.
+- `sessions[].dayName`: the day's name when it was trained, so history survives program changes.
+- `equipment`: `machines` and `cable` are split into one item per machine. Upgrading ticks every machine the old
+  exercises used, so no exercise disappears; machines new in this version start unticked.
+- Machines missing from the list can be added with a name and main muscle. Each is stored in `customExercises`
+  and needs itself as equipment (`custom_…`).
+- Weekly sets for your own programs are scaled to `daysPerWeek`, since the number of days can differ.
+- Library: 9 more machine exercises.
+- Not handled: assisted machines (assisted pull-up or dip), where more weight makes it easier. Progression would go
+  the wrong way.
+- App updates now install as soon as they are downloaded. Before, they waited until the app was fully closed.
+
 ## §5 Rules: choices the brief left open
 
 - Equipment presets: Full gym, Home gym (barbell, rack, bench, dumbbells, pull-up bar), Dumbbells and a bench,

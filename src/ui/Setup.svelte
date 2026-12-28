@@ -1,9 +1,12 @@
 <script lang="ts">
-  import { LIBRARY, EQUIPMENT_LABELS } from '../data/library';
-  import type { Equipment, Experience, Goal, KnownLift, Limitation } from '../data/schema';
+  import { allExercises, LIBRARY } from '../data/library';
+  import type { Equipment, Experience, Goal, GymData, KnownLift, Limitation } from '../data/schema';
   import { generateProgram } from '../engine/generator';
+  import { CUSTOM_SPLIT, useGeneratedProgram } from '../engine/programs';
   import { EQUIPMENT_PRESETS, LIMITATIONS } from '../engine/rules';
   import { app, commit, nowIso } from './state.svelte';
+  import GymPicker from './components/GymPicker.svelte';
+  import NewProgram from './NewProgram.svelte';
   import { EXP_LABELS, GOAL_LABELS } from './format';
 
   let { editing = false, ondone }: { editing?: boolean; ondone?: () => void } = $props();
@@ -35,7 +38,10 @@
   const presetMatch = (eq: Equipment[]) =>
     Object.entries(EQUIPMENT_PRESETS).find(([, p]) => p.equipment.length === eq.length && p.equipment.every((x) => eq.includes(x)))?.[0];
 
-  function finish(regenerate: boolean) {
+  const ownProgram = d.program?.split === CUSTOM_SPLIT;
+  let makingOwn = $state(false);
+
+  function finish(then: 'generate' | 'save' | 'own') {
     const knownLifts: KnownLift[] = [];
     for (const [id, v] of Object.entries(lifts)) {
       const w = parseFloat(String(v.w ?? '').replace(',', '.')), r = parseInt(String(v.r ?? ''));
@@ -50,13 +56,17 @@
       data.equipment = [...equipment];
       // Keep older known lifts for exercises not on this form.
       data.knownLifts = [...data.knownLifts.filter((k) => !liftIds.includes(k.exerciseId)), ...knownLifts];
-      if (regenerate || !data.program) {
-        data.program = generateProgram({
-          profile: $state.snapshot(data.profile), equipment: data.equipment, library: LIBRARY, now: nowIso(),
-          previous: data.program ? $state.snapshot(data.program) : null,
-        });
-      }
+      if (then !== 'generate') return;
+      const cur = $state.snapshot(data) as GymData;
+      return useGeneratedProgram(cur, generateProgram({
+        profile: cur.profile, equipment: cur.equipment, library: allExercises(cur), now: nowIso(), previous: cur.program,
+      }));
     });
+    if (then === 'own') {
+      makingOwn = true;
+      window.scrollTo({ top: 0 });
+      return;
+    }
     app.screen = 'program';
     ondone?.();
   }
@@ -64,10 +74,13 @@
   const steps = ['About you', 'Equipment', 'Limitations', 'Known lifts'];
 </script>
 
+{#if makingOwn}
+  <NewProgram oncancel={() => (makingOwn = false)} ondone={() => ondone?.()} />
+{:else}
 <div class="page">
   {#if !editing}
     <p class="muted small">Step {step + 1} of {steps.length}</p>
-    <h1>{step === 0 ? 'Let’s build your program' : steps[step]}</h1>
+    <h1>{step === 0 ? 'Let’s set up your training' : steps[step]}</h1>
   {:else}
     <h1>{steps[step]}</h1>
   {/if}
@@ -101,18 +114,13 @@
       <input type="number" inputmode="decimal" bind:value={bodyweight} placeholder="e.g. 78" />
     </label>
   {:else if step === 1}
-    <p class="muted">Pick a preset, then adjust.</p>
+    <p class="muted">Pick a preset, then tick what your gym has. Bodyweight exercises are always available.</p>
     <div class="chips">
       {#each Object.entries(EQUIPMENT_PRESETS) as [k, p]}
         <button class="chip" class:on={presetMatch(equipment) === k} onclick={() => (equipment = [...p.equipment])}>{p.label.split(' (')[0]}</button>
       {/each}
     </div>
-    <div class="card">
-      {#each Object.entries(EQUIPMENT_LABELS) as [k, label]}
-        <label class="check"><input type="checkbox" checked={equipment.includes(k as Equipment)} onchange={() => (equipment = toggle(equipment, k as Equipment))} />{label}</label>
-      {/each}
-      <p class="small muted">Bodyweight exercises are always available.</p>
-    </div>
+    <GymPicker {equipment} onchange={(e) => (equipment = e)} />
   {:else if step === 2}
     <p class="muted">Joints to go easy on. Exercises that load them heavily are left out.</p>
     <div class="chips">
@@ -141,12 +149,19 @@
     {#if editing && step === 0}<button class="btn" onclick={() => ondone?.()}>Cancel</button>{/if}
     <div class="grow"></div>
     {#if step < steps.length - 1}
-      <button class="btn primary" onclick={() => step++}>Next</button>
+      <button class="btn primary" onclick={() => { step++; window.scrollTo({ top: 0 }); }}>Next</button>
     {:else if editing}
-      <button class="btn" onclick={() => finish(false)}>Save only</button>
-      <button class="btn primary" onclick={() => finish(true)}>Save + regenerate</button>
-    {:else}
-      <button class="btn primary" onclick={() => finish(true)}>Build my program</button>
+      <button class="btn" onclick={() => finish('save')}>Save only</button>
+      <button class="btn primary" onclick={() => finish('generate')}>{ownProgram ? 'Save + build one for me' : 'Save + regenerate'}</button>
     {/if}
   </div>
+  {#if !editing && step === steps.length - 1}
+    <div class="stack" style="margin-top:16px">
+      <button class="btn primary big block" onclick={() => finish('own')}>Make my own program</button>
+      <button class="btn block" onclick={() => finish('generate')}>Build one for me</button>
+    </div>
+  {:else if editing && ownProgram && step === steps.length - 1}
+    <p class="small muted">If you build a new one, your own program is kept under Saved programs.</p>
+  {/if}
 </div>
+{/if}

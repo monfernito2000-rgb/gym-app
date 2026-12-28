@@ -71,7 +71,7 @@
       {@const ws = s.entries.flatMap((e) => workingSets(e.sets))}
       <button class="card item" onclick={() => (openSession = s.id)}>
         <div class="spread">
-          <h3>{app.data.program?.days.find((d) => d.id === s.dayId)?.name ?? s.dayId}</h3>
+          <h3>{s.dayName ?? s.dayId}</h3>
           <span class="small muted">{fmtDate(s.startedAt)}</span>
         </div>
         <p class="small muted">{s.entries.length} exercises · {ws.length} sets{s.endedAt ? ` · ${Math.round((Date.parse(s.endedAt) - Date.parse(s.startedAt)) / 60000)} min` : ''}{s.deload ? ' · deload' : ''}</p>

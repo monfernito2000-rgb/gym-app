@@ -1,7 +1,7 @@
 // Session orchestration: build today's workout from the program, finish it into history.
 // Pure functions: they take `now` and return new objects; the UI only stores the result.
 
-import type { ActiveSession, Exercise, GymData, Prescription, Session } from '../data/schema';
+import type { ActiveSession, Exercise, GymData, Prescription, Program, Session } from '../data/schema';
 import { prsInSession, workingSets, type PRKind } from './e1rm';
 import { deloadStatus, firstCompoundIndex, plannedSetsFor, prescribe, type DeloadStatus } from './progression';
 import { REST, WORK_SECONDS_PER_SET, BREAK } from './rules';
@@ -69,10 +69,12 @@ export function previewDay(data: GymData, lib: Map<string, Exercise>, now: strin
 export function buildActiveSession(data: GymData, lib: Map<string, Exercise>, now: string, dayIndex?: number): ActiveSession {
   const pv = previewDay(data, lib, now, dayIndex);
   if (!pv) throw new Error('No program');
+  if (!pv.items.length) throw new Error('This day has no exercises');
   const fc = firstCompoundIndex(pv.items.map((i) => i.ex));
   return {
     id: now,
     dayId: pv.dayId,
+    dayName: pv.name,
     dayIndex: pv.dayIndex,
     startedAt: now,
     pausedAt: null,
@@ -89,6 +91,20 @@ export function buildActiveSession(data: GymData, lib: Map<string, Exercise>, no
       planned: plannedSetsFor(p, ex, i === fc),
     })),
   };
+}
+
+/** Where the day being trained sits in the program now, or -1 if the program was switched or the day deleted. */
+export function sessionDayIndex(program: Program | null, a: Pick<ActiveSession, 'dayId'>): number {
+  return program?.days.findIndex((d) => d.id === a.dayId) ?? -1;
+}
+
+/** Name of the day being trained, also after its program was put away. */
+export function sessionDayName(data: GymData, a: ActiveSession): string | undefined {
+  for (const p of [data.program, ...data.savedPrograms]) {
+    const name = p?.days.find((d) => d.id === a.dayId)?.name;
+    if (name) return name;
+  }
+  return a.dayName;
 }
 
 /** Replace one exercise in the active session with a fresh prescription for another. */
@@ -140,9 +156,12 @@ export interface SessionSummary {
 export function finishSession(data: GymData, now: string): { data: GymData; summary: SessionSummary; session: Session } {
   const a = data.activeSession!;
   const pausedExtra = a.pausedAt ? (new Date(now).getTime() - new Date(a.pausedAt).getTime()) / 1000 : 0;
+  const dayIndex = sessionDayIndex(data.program, a);
+  const dayName = sessionDayName(data, a);
   const session: Session = {
     id: a.id,
     dayId: a.dayId,
+    ...(dayName ? { dayName } : {}),
     startedAt: a.startedAt,
     endedAt: now,
     bodyweightKg: a.bodyweightKg,
@@ -153,8 +172,10 @@ export function finishSession(data: GymData, now: string): { data: GymData; summ
   };
   const done = new Set(session.entries.map((e) => e.exerciseId));
   const program = structuredClone(data.program!);
-  program.nextDayIndex = (a.dayIndex + 1) % program.days.length;
-  for (const d of program.days) for (const x of d.exercises) if (done.has(x.exerciseId)) x.nextWeightKg = null;
+  if (dayIndex >= 0) program.nextDayIndex = (dayIndex + 1) % program.days.length;
+  const savedPrograms = structuredClone(data.savedPrograms);
+  for (const pr of [program, ...savedPrograms])
+    for (const d of pr.days) for (const x of d.exercises) if (done.has(x.exerciseId)) x.nextWeightKg = null;
 
   const prs = prsInSession(data.sessions, session);
   const sessions = [...data.sessions, session];
@@ -166,7 +187,7 @@ export function finishSession(data: GymData, now: string): { data: GymData; summ
   const durationSec = (new Date(now).getTime() - new Date(a.startedAt).getTime()) / 1000 - a.pausedTotalSec - pausedExtra;
   return {
     session,
-    data: { ...data, program, sessions, bodyweightLog, activeSession: null },
+    data: { ...data, program, savedPrograms, sessions, bodyweightLog, activeSession: null },
     summary: {
       durationMin: Math.max(0, Math.round(durationSec / 60)),
       volumeKg: Math.round(ws.reduce((s, x) => s + x.weightKg * x.reps, 0)),

@@ -91,8 +91,30 @@ function pick(
   return null;
 }
 
-interface WorkEx extends ProgramExercise {
+export interface WorkEx extends ProgramExercise {
   role: SlotRole;
+}
+
+/** Fill one day's slots from the pool, compounds first. Adds what it picks to `usage` so later days vary. */
+export function buildDay(
+  slots: Slot[],
+  pool: Exercise[],
+  usage: Map<string, number>,
+  favorites: Set<string>,
+  goal: Goal,
+): WorkEx[] {
+  const used = new Set<string>();
+  const picked: { ex: Exercise; w: WorkEx }[] = [];
+  for (const slot of slots) {
+    const ex = pick(slot, pool, used, usage, favorites);
+    if (!ex) continue;
+    used.add(ex.id);
+    usage.set(ex.id, (usage.get(ex.id) ?? 0) + 1);
+    picked.push({ ex, w: { ...prescriptionFor(ex, goal, slot.role), role: slot.role } });
+  }
+  // Heaviest compounds first, isolations last (stable for equal kinds).
+  const rank = (e: Exercise) => (e.type === 'compound' ? 0 : 1);
+  return picked.sort((a, b) => rank(a.ex) - rank(b.ex)).map((p) => p.w);
 }
 
 export function generateProgram(input: GeneratorInput): Program {
@@ -104,21 +126,11 @@ export function generateProgram(input: GeneratorInput): Program {
   const lib = new Map(library.map((e) => [e.id, e]));
   const goal = profile.goal;
 
-  const days: { id: string; name: string; exercises: WorkEx[] }[] = split.days.map((d) => {
-    const used = new Set<string>();
-    const exs: WorkEx[] = [];
-    for (const slot of daySlots(d.kind, d.variant)) {
-      const ex = pick(slot, pool, used, usage, favorites);
-      if (!ex) continue;
-      used.add(ex.id);
-      usage.set(ex.id, (usage.get(ex.id) ?? 0) + 1);
-      exs.push({ ...prescriptionFor(ex, goal, slot.role), role: slot.role });
-    }
-    // Heaviest compounds first, isolations last (stable for equal kinds).
-    const rank = (w: WorkEx) => (lib.get(w.exerciseId)!.type === 'compound' ? 0 : 1);
-    exs.sort((a, b) => rank(a) - rank(b));
-    return { id: d.id, name: d.name, exercises: exs };
-  });
+  const days: { id: string; name: string; exercises: WorkEx[] }[] = split.days.map((d) => ({
+    id: d.id,
+    name: d.name,
+    exercises: buildDay(daySlots(d.kind, d.variant), pool, usage, favorites, goal),
+  }));
 
   balanceVolume(days, lib, goal, profile.experience, profile.sessionMinutes);
   for (const d of days) fitSessionLength(d.exercises, goal, profile.sessionMinutes);
@@ -136,6 +148,7 @@ export function generateProgram(input: GeneratorInput): Program {
 
   return {
     generatedAt: now,
+    name: '',
     split: split.id,
     nextDayIndex: 0,
     lastDeloadAt: previous?.lastDeloadAt ?? now,
